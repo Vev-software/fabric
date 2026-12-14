@@ -145,9 +145,12 @@ Additive registration (issue #65), mirrored in `WeekliTaxonomy` (.NET), `WEEKLI_
 | `weekli.planning.horizon-days` | Limit | Calendar days from the Monday of the current ISO week, including the current week, in the consumer calendar time zone |
 | `weekli.ai.text.attempts.month` | Limit | Dispatched text provider attempts per UTC calendar month |
 | `weekli.ai.image.attempts.month` | Limit | Dispatched image provider attempts per UTC calendar month |
+| `weekli.ai.text.attempts.day` | Limit | Dispatched text provider attempts per UTC calendar day (registered in issue #79) |
+| `weekli.ai.text.attempts.week` | Limit | Dispatched text provider attempts per UTC ISO week (registered in issue #79) |
+| `weekli.ai.image.attempts.week` | Limit | Dispatched image provider attempts per UTC ISO week (registered in issue #79) |
 | `weekli.plans.extra` | Limit | Number of additional active week plans (a count; registered in issue #68) |
 
-An AI attempt counts when a provider request is dispatched, including failed or unknown outcomes. It is not a token, currency amount, successful response, delivered image or user action. An undispatched request does not consume an attempt allowance. A UTC calendar month starts at 00:00 UTC on day one; this is not an agreement-anchored billing month.
+An AI attempt counts when a provider request is dispatched, including failed or unknown outcomes. It is not a token, currency amount, successful response, delivered image or user action. An undispatched request does not consume an attempt allowance. A UTC calendar month starts at 00:00 UTC on day one; this is not an agreement-anchored billing month. A UTC calendar day starts at 00:00 UTC, and a UTC ISO week starts Monday 00:00 UTC. The day, week and month keys are separate limits over the same attempts; one dispatched attempt counts in each window.
 
 No default allowance, price, commercial plan mapping or automatic grant is introduced. The identifiers are not reserved; explicit grants determine availability, including use in a trial. A planning limit is a relative horizon, not a duration in hours and not a cap on historical reads. Existing identifiers, catalogue shape and schema version retain their meanings. Publication follows the normal gated dual-SDK release; adding source identifiers does not publish a package or activate any consumer.
 

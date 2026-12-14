@@ -70,9 +70,10 @@ public sealed class TaxonomyCatalogTests
         var expected = new (string Id, TaxonomyKind Kind)[]
         {
             (WeekliTaxonomy.PlanningExtended.Value, TaxonomyKind.Feature), (WeekliTaxonomy.AiText.Value, TaxonomyKind.Feature), (WeekliTaxonomy.AiImage.Value, TaxonomyKind.Feature),
-            (WeekliTaxonomy.PlanningHorizonDays.Value, TaxonomyKind.Limit), (WeekliTaxonomy.AiTextAttemptsMonth.Value, TaxonomyKind.Limit), (WeekliTaxonomy.AiImageAttemptsMonth.Value, TaxonomyKind.Limit), (WeekliTaxonomy.PlansExtra.Value, TaxonomyKind.Limit)
+            (WeekliTaxonomy.PlanningHorizonDays.Value, TaxonomyKind.Limit), (WeekliTaxonomy.AiTextAttemptsMonth.Value, TaxonomyKind.Limit), (WeekliTaxonomy.AiImageAttemptsMonth.Value, TaxonomyKind.Limit), (WeekliTaxonomy.PlansExtra.Value, TaxonomyKind.Limit),
+            (WeekliTaxonomy.AiTextAttemptsDay.Value, TaxonomyKind.Limit), (WeekliTaxonomy.AiTextAttemptsWeek.Value, TaxonomyKind.Limit), (WeekliTaxonomy.AiImageAttemptsWeek.Value, TaxonomyKind.Limit)
         };
-        Assert.Equal(7, Capabilities.All.Count(c => c.Id.StartsWith("weekli.", StringComparison.Ordinal)));
+        Assert.Equal(10, Capabilities.All.Count(c => c.Id.StartsWith("weekli.", StringComparison.Ordinal)));
         foreach (var (id, kind) in expected)
         {
             var definition = Assert.Single(Capabilities.All, c => c.Id == id);
@@ -82,6 +83,22 @@ public sealed class TaxonomyCatalogTests
             Assert.Equal(kind.ToString(), row.GetProperty("kind").GetString());
             Assert.False(row.GetProperty("reserved").GetBoolean());
         }
+    }
+
+    [Theory]
+    [InlineData("weekli.ai.text.attempts.day", "aiTextAttemptsDay")]
+    [InlineData("weekli.ai.text.attempts.week", "aiTextAttemptsWeek")]
+    [InlineData("weekli.ai.image.attempts.week", "aiImageAttemptsWeek")]
+    public void Weekli_short_window_limits_match_the_SDK_alias_and_sample_description(string id, string alias)
+    {
+        var root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
+        var typescript = File.ReadAllText(Path.Combine(root, "sdk", "typescript", "src", "index.ts"));
+        using var sample = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "conformance", "samples", "taxonomy-catalog.sample.json")));
+        var definition = Assert.Single(Capabilities.All, c => c.Id == id);
+        var row = Assert.Single(sample.RootElement.GetProperty("capabilities").EnumerateArray(), c => c.GetProperty("id").GetString() == id);
+
+        Assert.Contains($"{alias}: \"{id}\"", typescript);
+        Assert.StartsWith(row.GetProperty("description").GetString()!.TrimEnd('.'), definition.Description, StringComparison.Ordinal);
     }
 
     [Fact]
