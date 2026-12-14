@@ -660,6 +660,12 @@ export const WEEKLI_LIMIT_KEYS = {
   aiTextAttemptsMonth: "weekli.ai.text.attempts.month",
   /** Dispatched image provider attempts per UTC calendar month, including failed/unknown outcomes. */
   aiImageAttemptsMonth: "weekli.ai.image.attempts.month",
+  /** Dispatched text provider attempts per UTC calendar day, including failed/unknown outcomes. */
+  aiTextAttemptsDay: "weekli.ai.text.attempts.day",
+  /** Dispatched text provider attempts per UTC ISO week from Monday, including failed/unknown outcomes. */
+  aiTextAttemptsWeek: "weekli.ai.text.attempts.week",
+  /** Dispatched image provider attempts per UTC ISO week from Monday, including failed/unknown outcomes. */
+  aiImageAttemptsWeek: "weekli.ai.image.attempts.week",
   /** Number of additional active week plans (a count). */
   plansExtra: "weekli.plans.extra"
 } as const;
