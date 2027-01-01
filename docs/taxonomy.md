@@ -154,6 +154,17 @@ An AI attempt counts when a provider request is dispatched, including failed or 
 
 No default allowance, price, commercial plan mapping or automatic grant is introduced. The identifiers are not reserved; explicit grants determine availability, including use in a trial. A planning limit is a relative horizon, not a duration in hours and not a cap on historical reads. Existing identifiers, catalogue shape and schema version retain their meanings. Publication follows the normal gated dual-SDK release; adding source identifiers does not publish a package or activate any consumer.
 
+## Sprig taxonomy
+
+Additive registration, mirrored in `SprigTaxonomy` (.NET), `SPRIG_CAPABILITIES` and `SPRIG_LIMIT_KEYS` (TypeScript):
+
+| Identifier | Kind | Unit |
+|---|---|---|
+| `sprig.ai.build` | Feature | AI creation with a model |
+| `sprig.ai.tokens.month` | Limit | Model tokens per UTC calendar month for one customer |
+
+Tokens count when a model answers, also when the answer is unusable. A UTC calendar month starts at 00:00 UTC on day one. No default allowance, price, plan mapping or automatic grant is introduced.
+
 ## Shared decision reasons
 
 The current shared reason-code catalog covers:

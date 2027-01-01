@@ -670,6 +670,16 @@ export const WEEKLI_LIMIT_KEYS = {
   plansExtra: "weekli.plans.extra"
 } as const;
 
+/** Stable public Sprig identifiers; no default grant, price or allowance is implied. */
+export const SPRIG_CAPABILITIES = {
+  aiBuild: "sprig.ai.build"
+} as const;
+
+export const SPRIG_LIMIT_KEYS = {
+  /** Model tokens per UTC calendar month for one customer, including unusable answers. */
+  aiTokensMonth: "sprig.ai.tokens.month"
+} as const;
+
 export const ATLAS_CAPABILITIES = {
   historyView: "atlas.history.view",
   /** Reserved extension for unlimited look-back, comparison and baselines. */
