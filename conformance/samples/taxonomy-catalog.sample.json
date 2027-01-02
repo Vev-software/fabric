@@ -14,6 +14,8 @@
     { "id": "weekli.ai.text.attempts.week", "kind": "Limit", "description": "Dispatched text provider attempts per UTC ISO week from Monday, including failed or unknown outcomes.", "reserved": false },
     { "id": "weekli.ai.image.attempts.week", "kind": "Limit", "description": "Dispatched image provider attempts per UTC ISO week from Monday, including failed or unknown outcomes.", "reserved": false },
     { "id": "weekli.plans.extra", "kind": "Limit", "description": "Number of additional active week plans.", "reserved": false },
+    { "id": "sprig.ai.build", "kind": "Feature", "description": "Sprig AI creation with a model.", "reserved": false },
+    { "id": "sprig.ai.tokens.month", "kind": "Limit", "description": "Model tokens Sprig may spend per UTC calendar month for one customer, including unusable answers.", "reserved": false },
     {
       "id": "atlas.landscape.share.relations",
       "kind": "Feature",

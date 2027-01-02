@@ -84,6 +84,10 @@ public static class Capabilities
         new(WeekliTaxonomy.AiImageAttemptsWeek.Value, TaxonomyKind.Limit, "Dispatched image provider attempts per UTC ISO week from Monday, including failed or unknown outcomes; not delivered images or user actions."),
         new(WeekliTaxonomy.PlansExtra.Value, TaxonomyKind.Limit, "Number of additional active week plans; a count, not a price or plan tier."),
 
+        // Sprig: units only, without default allowances or commercial plan mapping.
+        new(SprigTaxonomy.AiBuild.Value, TaxonomyKind.Feature, "Sprig AI creation with a model."),
+        new(SprigTaxonomy.AiTokensMonth.Value, TaxonomyKind.Limit, "Model tokens Sprig may spend per UTC calendar month for one customer, including unusable answers; not money or user actions."),
+
         // Atlas free/community catalogue surface
         new(AtlasTaxonomy.CatalogueRead.Value, TaxonomyKind.Feature, "Read the Atlas catalogue."),
         new(AtlasTaxonomy.CatalogueWrite.Value, TaxonomyKind.Feature, "Create, edit or delete Atlas catalogue entries."),
@@ -147,6 +151,15 @@ public static class WeekliTaxonomy
     public static readonly LimitKey AiTextAttemptsDay = new("weekli.ai.text.attempts.day");
     public static readonly LimitKey AiTextAttemptsWeek = new("weekli.ai.text.attempts.week");
     public static readonly LimitKey AiImageAttemptsWeek = new("weekli.ai.image.attempts.week");
+}
+
+/// <summary>
+/// Canonical Sprig capability and limit identifiers, without default grants or commercial plan mapping.
+/// </summary>
+public static class SprigTaxonomy
+{
+    public static readonly CapabilityId AiBuild = new("sprig.ai.build");
+    public static readonly LimitKey AiTokensMonth = new("sprig.ai.tokens.month");
 }
 
 /// <summary>Canonical Atlas capability and limit identifiers.</summary>

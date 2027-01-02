@@ -102,6 +102,26 @@ public sealed class TaxonomyCatalogTests
     }
 
     [Fact]
+    public void Sprig_ids_are_registered_with_their_kind_and_mirrored_in_the_SDK_and_sample()
+    {
+        var root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
+        var typescript = File.ReadAllText(Path.Combine(root, "sdk", "typescript", "src", "index.ts"));
+        var sample = File.ReadAllText(Path.Combine(root, "conformance", "samples", "taxonomy-catalog.sample.json"));
+        var expected = new (string Id, TaxonomyKind Kind)[]
+        {
+            (SprigTaxonomy.AiBuild.Value, TaxonomyKind.Feature), (SprigTaxonomy.AiTokensMonth.Value, TaxonomyKind.Limit)
+        };
+
+        Assert.Equal(expected.Length, Capabilities.All.Count(c => c.Id.StartsWith("sprig.", StringComparison.Ordinal)));
+        foreach (var (id, kind) in expected)
+        {
+            Assert.Equal(kind, Assert.Single(Capabilities.All, c => c.Id == id).Kind);
+            Assert.Contains($"\"{id}\"", typescript);
+            Assert.Contains($"\"{id}\"", sample);
+        }
+    }
+
+    [Fact]
     public void LimitKeys_Are_WellFormed()
     {
         var limitIds = Capabilities.All
